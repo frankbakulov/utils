@@ -20,10 +20,15 @@ export function alertTelegram(config, data, retry = true) {
 		body: JSON.stringify({
 			link_preview_options: { is_disabled: true },
 			chat_id: config.telegram_alert_chat_id,
-			text: (config.host ?? 'unknown host') + ' - ' + text,
+			text: (config.host ? config.host + ' - ' : '') + text,
 		})
 	}).then(r => {
-		return r.ok ? r : (retry ? alertTelegram(config, `error sending alert text ${text}, ${JSON.stringify(r)}`, false) : false);
+		return r.ok ? r : r.text().then(result => {
+			throw new Error(`alertTelegram error sending text:
+${text}
+
+${JSON.stringify({ status: r.status, statusText: r.statusText, url: r.url, result }, null, '\t')}`);
+		});
 	});
 }
 
@@ -143,10 +148,12 @@ export function POSTjson(body, url, headers = {}, timeout = 10000) {
 		}
 
 		return r.text().then(result => {
-			var res = result;
+			var res;
 			try {
 				res = JSON.parse(res);
-			} catch { };
+			} catch {
+				res = result;
+			}
 			return res;
 		});
 	}).catch(e => {

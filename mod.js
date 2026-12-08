@@ -20,6 +20,7 @@ export function alertTelegram(config, data, retry = true) {
 		body: JSON.stringify({
 			link_preview_options: { is_disabled: true },
 			chat_id: config.telegram_alert_chat_id,
+			parse_mode: config.parse_mode || 'HTML',
 			text: (config.host ? config.host + ' - ' : '') + text,
 		})
 	}).then(r => {

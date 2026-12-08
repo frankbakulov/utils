@@ -174,10 +174,10 @@ Deno.test({
 			title: "Test post",
 			body: "Created by POSTjson test",
 			userId: 1,
+			id: 101
 		};
 
 		const result = await POSTjson(body, "https://jsonplaceholder.typicode.com/posts");
-
 		assertEquals(result.title, body.title);
 		assertEquals(result.body, body.body);
 		assertEquals(result.userId, body.userId);

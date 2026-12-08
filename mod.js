@@ -151,7 +151,7 @@ export function POSTjson(body, url, headers = {}, timeout = 10000) {
 		return r.text().then(result => {
 			var res;
 			try {
-				res = JSON.parse(res);
+				res = JSON.parse(result);
 			} catch {
 				res = result;
 			}

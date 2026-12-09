@@ -148,18 +148,23 @@ export function POSTjson(body, url, headers = {}, timeout = 10000) {
 			throw new Error(`${url}: ${r.status}, body: ${body}`);
 		}
 
-		return r.text().then(result => {
-			var res;
-			try {
-				res = JSON.parse(result);
-			} catch {
-				res = result;
-			}
-			return res;
-		});
+		return r.text().then(jsonParse);
 	}).catch(e => {
 		throw new Error(`${e.message}, ${JSON.stringify({ url, body, headers, timeout })}`);
 	});
+}
+
+export function jsonParse(str, default = {}) {
+	var result = default;
+	if (typeof str === 'object') {
+		result = str;
+	} else {
+		try {
+			result = JSON.parse(str);
+		} catch { };
+	}
+
+	return result;
 }
 
 export function eq(v1, v2) {

@@ -154,8 +154,8 @@ export function POSTjson(body, url, headers = {}, timeout = 10000) {
 	});
 }
 
-export function jsonParse(str, default = {}) {
-	var result = default;
+export function jsonParse(str, defaultValue = {}) {
+	var result = defaultValue;
 	if (typeof str === 'object') {
 		result = str;
 	} else {

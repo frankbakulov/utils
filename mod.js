@@ -21,7 +21,10 @@ export function alertTelegram(config, data, retry = true) {
 			link_preview_options: { is_disabled: true },
 			chat_id: config.telegram_alert_chat_id,
 			parse_mode: config.parse_mode || 'HTML',
-			text: (config.host ? config.host + ' - ' : '') + text,
+			text: (config.host ? config.host + ' - ' : '')
+				+ text.replaceAll('&', '&amp;')
+					.replaceAll('<', '&lt;')
+					.replaceAll('>', '&gt'),
 		})
 	}).then(r => {
 		return r.ok ? r : r.text().then(result => {
